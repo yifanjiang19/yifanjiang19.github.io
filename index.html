@@ -398,7 +398,7 @@
                                 <span aria-hidden="true">/</span>
                                 <button type="button" id="publication-view-full"
                                     class="publication-view-option" aria-pressed="false"
-                                    aria-controls="all-publications main-pub-card-container" onclick="publicationBySelected();">
+                                    aria-controls="all-publications main-pub-card-container" onclick="publicationByDate();">
                                     Full Publication
                                 </button>
                             </span>
@@ -430,6 +430,35 @@
                 
 
                 <div id="main-pub-card-container" class="" hidden>
+                    <div class="pub-card" data-topic="Generative-Model" data-year="2026" data-selected="true" data-recent="true">
+                        <div class="row align-items-center section-item">
+                            <div class="col-xs-12 col-md-3 col-lg-4 col-wrapper">
+                                <div class="figure">
+                                    <div style="overflow: hidden;">
+                                        <img src="./assets/omni_dllm.png" style="padding-left:45px; float:left; display:inline"></img>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-9 col-lg-8 col-wrapper">
+                                <div class="title">
+                                    <a>
+                                        Omni-Diffusion-Distill: Few-Step Distillation of Unified Multimodal Diffusion Large Language Models
+                                    </a>
+                                </div>
+                                <div class="authors">
+                                    Hong Huang,
+                                    Chenhongyi Yang,
+                                    Junzhe Sun,
+                                    Animesh Sinha,
+                                    Wuyang Chen,
+                                    <me>Yifan Jiang</me>
+                                </div>
+                                <div><a id="conference">Arxiv Preprint</a></div>
+                                <a href="https://arxiv.org/abs/2610.10990">[Paper]</a>
+                                <!-- <a href="https://ir1d.github.io/Cavia/">[Project Page]</a> -->
+                                </div>
+                        </div>
+                    </div>
 
                     <div class="pub-card" data-topic="3D-Vision" data-year="2025" data-selected="true" data-recent="true">
                         <div class="row align-items-center section-item">
@@ -835,7 +864,7 @@
                         </div>
                     </div>
 
-                    <!-- <div class="pub-card" data-topic="Generative-Model" data-year="2022" data-selected="false">
+                    <div class="pub-card" data-topic="Generative-Model" data-year="2022" data-selected="false">
                         <div class="row align-items-center section-item">
                             <div class="col-xs-12 col-md-3 col-lg-4 col-wrapper">
                                 <div class="figure">
@@ -859,13 +888,13 @@
                                     Zhangyang Wang,
                                     Shiyu Chang
                                 </div>
-                                <div><a id="conference">Arxiv preprint</a></div>
+                                <div><a id="conference">CPAL </a></div>
                                 <a href="https://arxiv.org/abs/2204.12696">[Paper]</a>
                                 <a href="https://wuqiuche.github.io/micromotion-project-page/">[Project Page]</a>
                                 <a href="https://github.com/wuqiuche/micromotion-StyleGAN">[Code]</a>
                             </div>
                         </div>
-                    </div> -->
+                    </div>
 
                     <div class="pub-card" data-topic="3D-Vision" data-year="2022"
                         data-selected="true">
@@ -1330,7 +1359,8 @@
                 </div>
             </div>
         </div> -->
-        <div class="sec-wrapper exp-wrapper" id="experiencess">
+        <!-- comment the rest part -->
+        <!-- <div class="sec-wrapper exp-wrapper" id="experiencess">
             <div class="container-fluid">
                 <div class="row">
                     <div class="col col-wrapper">
@@ -1393,7 +1423,7 @@
         </br>
         
 
-    </div>
+    </div> -->
 
 
     <script src="./jquery-3.3.1.slim.min.js"></script>
@@ -1466,10 +1496,6 @@
 
         function publicationByDate() {
             var a = $("#publication-by-date");
-            if (a.hasClass("activated")) {
-                return;
-            }
-
             showFullPublicationControls();
             $("#main-pub-container .subtitle a").removeClass("activated");
             $("#main-pub-container .subtitle-aux a").removeClass("activated");
